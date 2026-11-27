@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Experience &amp; Achievements | {{ profile.full_name }}{% endblock %}
+
+{% block content %}
+<section class="section experience-section page-hero-offset">
+    <div class="section-container">
+        <div class="section-heading reveal">
+            <p class="section-label">MY JOURNEY / EXPERIENCE</p>
+            <h1>Experience &amp; <span>Achievements.</span></h1>
+            <p class="section-description">
+                Beyond academics, I actively participate in leadership, event organization, workshops, and extracurricular activities that help me grow personally and professionally.
+            </p>
+        </div>
+
+        <div class="filter-toolbar reveal">
+            <div class="filter-pills" id="experienceFilters" role="tablist" aria-label="Filter experience sections">
+                <button type="button" class="filter-pill active" data-filter="all">All</button>
+                <button type="button" class="filter-pill" data-filter="leadership">Leadership ({{ leadership|length }})</button>
+                <button type="button" class="filter-pill" data-filter="workshop">Workshops ({{ workshops|length }})</button>
+                <button type="button" class="filter-pill" data-filter="award">Awards ({{ awards|length }})</button>
+            </div>
+        </div>
+
+        {% if leadership %}
+        <section class="experience-category" data-section="leadership">
+            <div class="experience-category-heading reveal">
+                <span class="experience-category-icon">🚀</span>
+                <div>
+                    <p class="section-label">LEADERSHIP &amp; RESPONSIBILITY</p>
+                    <h2>Leadership &amp; Event Organizing</h2>
+                </div>
+            </div>
+
+            <div class="experience-grid">
+                {% for item in leadership %}
+                <article class="experience-card reveal">
+                    <span class="experience-number">{{ "%02d"|format(loop.index) }}</span>
+                    <span class="experience-label">{{ item.badge_label }}</span>
+                    <h3>{{ item.title }}</h3>
+                    {% if item.organization or item.period %}
+                    <p class="experience-organization">
+                        {{ item.organization }}{% if item.organization and item.period %} · {% endif %}{{ item.period }}
+                    </p>
+                    {% endif %}
+                    <p>{{ item.description }}</p>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if workshops %}
+        <section class="experience-category" data-section="workshop">
+            <div class="experience-category-heading reveal">
+                <span class="experience-category-icon">🎓</span>
+                <div>
+                    <p class="section-label">LEARNING &amp; INVOLVEMENT</p>
+                    <h2>Workshops &amp; Participation</h2>
+                </div>
+            </div>
+
+            <div class="experience-grid">
+                {% for item in workshops %}
+                <article class="experience-card reveal">
+                    <span class="experience-number">{{ "%02d"|format(loop.index) }}</span>
+                    <span class="experience-label">{{ item.badge_label }}</span>
+                    <h3>{{ item.title }}</h3>
+                    {% if item.organization or item.period %}
+                    <p class="experience-organization">
+                        {{ item.organization }}{% if item.organization and item.period %} · {% endif %}{{ item.period }}
+                    </p>
+                    {% endif %}
+                    <p>{{ item.description }}</p>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if awards %}
+        <section class="experience-category" data-section="award">
+            <div class="experience-category-heading reveal">
+                <span class="experience-category-icon">🏆</span>
+                <div>
+                    <p class="section-label">RECOGNITION &amp; SUCCESS</p>
+                    <h2>Awards &amp; Achievements</h2>
+                </div>
+            </div>
+
+            <div class="achievement-grid">
+                {% for item in awards %}
+                <article class="achievement-card reveal">
+                    <div class="achievement-icon">{{ item.icon }}</div>
+                    <span class="experience-label">{{ item.badge_label }}</span>
+                    <h3>{{ item.title }}</h3>
+                    {% if item.organization or item.period %}
+                    <p class="experience-organization">
+                        {{ item.organization }}{% if item.organization and item.period %} · {% endif %}{{ item.period }}
+                    </p>
+                    {% endif %}
+                    <p>{{ item.description }}</p>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <div class="experience-cta reveal">
+            <p class="section-label">ALWAYS GROWING</p>
+            <h2>Looking ahead to new <span>challenges.</span></h2>
+            <p>
+                Always seeking opportunities to apply analytical thinking, leadership, and technical skills in impactful teams.
+            </p>
+            <a href="{{ url_for('contact_page') }}" class="btn btn-primary">Let's Connect ↗</a>
+        </div>
+
+        <div class="section-buttons reveal">
+            <a href="{{ url_for('home_page') }}" class="btn btn-secondary">← Back to Home</a>
+            <a href="{{ url_for('contact_page') }}" class="btn btn-primary">Let's Connect →</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

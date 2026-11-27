@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}About Me | {{ profile.full_name }}{% endblock %}
+
+{% block content %}
+<section class="section about-section page-hero-offset">
+    <div class="section-container">
+        <div class="section-heading reveal">
+            <p class="section-label">01 / ABOUT ME</p>
+            <h1>Getting to know <span>me.</span></h1>
+            <p class="section-description">
+                My background, education, interests, and journey towards Data Science &amp; AI.
+            </p>
+        </div>
+
+        <div class="about-layout">
+            <div class="about-main reveal">
+                <h3>{{ profile.about_heading }}</h3>
+                {% for paragraph in profile.about_paragraphs %}
+                <p>{{ paragraph }}</p>
+                {% endfor %}
+
+                {% if profile.cv_file %}
+                <div class="hero-buttons" style="margin-top: 26px;">
+                    <a href="/{{ profile.cv_file }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        View / Download CV ↗
+                    </a>
+                    <a href="{{ url_for('projects_page') }}" class="btn btn-secondary">See Projects</a>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="about-details">
+                {% for detail in about_details %}
+                <div class="detail-card reveal">
+                    <span class="detail-number">{{ "%02d"|format(loop.index) }}</span>
+                    <div>
+                        <p class="detail-label">{{ detail.label }}</p>
+                        <h3>{{ detail.title }}</h3>
+                        <p>{{ detail.subtitle }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if profile.career_goal_title or profile.career_goal_text %}
+        <div class="about-goal reveal">
+            <p class="section-label">LONG-TERM VISION</p>
+            <h2>{{ profile.career_goal_title }}</h2>
+            <p>{{ profile.career_goal_text }}</p>
+        </div>
+        {% endif %}
+
+        {% if interests %}
+        <div class="about-interests">
+            <div class="section-heading reveal">
+                <p class="section-label">02 / BEYOND TECHNOLOGY</p>
+                <h2>Things I <span>enjoy.</span></h2>
+                <p class="section-description">
+                    A few things that keep me curious, creative, and motivated.
+                </p>
+            </div>
+
+            <div class="interests-grid">
+                {% for item in interests %}
+                <article class="interest-card reveal">
+                    <span>{{ item.icon }}</span>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.description }}</p>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="section-buttons reveal">
+            <a href="{{ url_for('home_page') }}" class="btn btn-secondary">← Back to Home</a>
+            <a href="{{ url_for('contact_page') }}" class="btn btn-primary">Let's Connect →</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

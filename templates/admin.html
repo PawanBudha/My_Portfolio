@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Studio | {{ portfolio.profile.full_name }}</title>
+    <script>
+        (function () {
+            var t;
+            try { t = localStorage.getItem("portfolio-theme"); } catch (e) {}
+            if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", t);
+        })();
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-body">
+    <div class="admin-shell">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="admin-sidebar-top">
+                <a href="{{ url_for('home_page') }}" class="logo">
+                    {% if portfolio.profile.brand_name.endswith('.') %}
+                        {{ portfolio.profile.brand_name[:-1] }}<span>.</span>
+                    {% else %}
+                        {{ portfolio.profile.brand_name }}<span>.</span>
+                    {% endif %}
+                </a>
+                <span class="admin-badge">CMS</span>
+            </div>
+
+            <nav class="admin-nav" aria-label="Admin sections">
+                <button type="button" class="admin-nav-btn active" data-tab="overview">
+                    <span>📊</span> Overview
+                </button>
+                <button type="button" class="admin-nav-btn" data-tab="profile">
+                    <span>👤</span> Profile &amp; Hero
+                </button>
+                <button type="button" class="admin-nav-btn" data-tab="about">
+                    <span>✨</span> About &amp; Interests
+                </button>
+                <button type="button" class="admin-nav-btn" data-tab="skills">
+                    <span>🛠️</span> Skills <em class="nav-count" id="navSkillCount">{{ portfolio.skills|length }}</em>
+                </button>
+                <button type="button" class="admin-nav-btn" data-tab="projects">
+                    <span>🚀</span> Projects <em class="nav-count" id="navProjectCount">{{ portfolio.projects|length }}</em>
+                </button>
+                <button type="button" class="admin-nav-btn" data-tab="experiences">
+                    <span>🏆</span> Experience &amp; Awards <em class="nav-count" id="navExpCount">{{ portfolio.experiences|length }}</em>
+                </button>
+                <button type="button" class="admin-nav-btn" data-tab="messages">
+                    <span>✉️</span> Inbox <em class="nav-count unread" id="navMsgCount">{{ unread_count }}</em>
+                </button>
+                <button type="button" class="admin-nav-btn" data-tab="settings">
+                    <span>🔐</span> Account Settings
+                </button>
+            </nav>
+
+            <div class="admin-sidebar-foot">
+                <a href="{{ url_for('home_page') }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                    View Live Site ↗
+                </a>
+                <a href="{{ url_for('admin_logout') }}" class="btn btn-ghost btn-sm">
+                    Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="admin-topbar-left">
+                    <button type="button" class="admin-mobile-menu" id="adminMobileMenu" aria-label="Toggle sidebar">☰</button>
+                    <div>
+                        <h1 id="tabHeading">Overview</h1>
+                        <p class="admin-topbar-sub">Manage your portfolio content dynamically without code.</p>
+                    </div>
+                </div>
+                <div class="admin-topbar-right">
+                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+                        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    </button>
+                    <span class="admin-user-pill">Signed in as <strong>{{ admin_username }}</strong></span>
+                </div>
+            </header>
+
+            <div class="admin-content">
+                <!-- TAB 1: OVERVIEW -->
+                <section class="admin-panel active" id="tab-overview">
+                    <div class="admin-stats-grid" id="overviewStats"></div>
+
+                    <div class="admin-card">
+                        <div class="admin-card-head">
+                            <div>
+                                <h2>Quick Actions</h2>
+                                <p>Add new items directly to your live portfolio in seconds.</p>
+                            </div>
+                        </div>
+                        <div class="quick-actions-row">
+                            <button type="button" class="btn btn-primary" data-quick-add="skill">+ Add New Skill</button>
+                            <button type="button" class="btn btn-primary" data-quick-add="project">+ Add New Project</button>
+                            <button type="button" class="btn btn-primary" data-quick-add="experience">+ Add Experience / Award</button>
+                            <button type="button" class="btn btn-secondary" data-switch-tab="profile">Edit Profile &amp; CV</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-card" style="margin-top: 20px;">
+                        <div class="admin-card-head">
+                            <div>
+                                <h2>Recent Inbox Messages</h2>
+                                <p>Latest inquiries submitted through your Contact page.</p>
+                            </div>
+                            <button type="button" class="btn btn-ghost btn-sm" data-switch-tab="messages">View All →</button>
+                        </div>
+                        <div id="overviewMessages"></div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: PROFILE & HERO -->
+                <section class="admin-panel" id="tab-profile">
+                    <form id="profileForm" class="admin-card">
+                        <div class="admin-card-head">
+                            <div>
+                                <h2>Hero, Identity &amp; Links</h2>
+                                <p>Changes update your Home, About, Contact, and Footer instantly.</p>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+                        </div>
+
+                        <div class="admin-form-grid">
+                            <div class="modern-form-group">
+                                <label>BRAND LOGO TEXT</label>
+                                <input type="text" name="brand_name" required>
+                            </div>
+                            <div class="modern-form-group">
+                                <label>FULL NAME</label>
+                                <input type="text" name="full_name" required>
+                            </div>
+                            <div class="modern-form-group">
+                                <label>HERO EYEBROW BADGE</label>
+                                <input type="text" name="eyebrow">
+                            </div>
+                            <div class="modern-form-group">
+                                <label>ROLE / HEADLINE</label>
+                                <input type="text" name="role_title" required>
+                            </div>
+                            <div class="modern-form-group">
+                                <label>LOCATION BADGE</label>
+                                <input type="text" name="location">
+                            </div>
+                            <div class="modern-form-group">
+                                <label>STATUS BAR TEXT</label>
+                                <input type="text" name="status_badge">
+                            </div>
+                        </div>
+
+                        <div class="modern-form-group">
+                            <label>HERO BIO DESCRIPTION</label>
+                            <textarea name="hero_description" rows="3"></textarea>
+                        </div>
+
+                        <div class="modern-form-group">
+                            <label>HERO HIGHLIGHT TAGS (comma separated)</label>
+                            <input type="text" name="hero_tags" placeholder="Python, Data Analysis, Machine Learning, Flask">
+                        </div>
+
+                        <hr class="admin-divider">
+
+                        <div class="admin-form-grid">
+                            <div class="modern-form-group">
+                                <label>PROFILE PHOTO</label>
+                                <div class="upload-row">
+                                    <input type="text" name="profile_image" id="profileImageInput">
+                                    <label class="btn btn-secondary btn-sm upload-btn">
+                                        Upload Photo
+                                        <input type="file" accept="image/*" hidden id="profileImageFile">
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="modern-form-group">
+                                <label>CV / RESUME PDF</label>
+                                <div class="upload-row">
+                                    <input type="text" name="cv_file" id="cvFileInput">
+                                    <label class="btn btn-secondary btn-sm upload-btn">
+                                        Upload PDF
+                                        <input type="file" accept=".pdf" hidden id="cvUploadFile">
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="modern-form-group">
+                                <label>EMAIL ADDRESS</label>
+                                <input type="email" name="email">
+                            </div>
+                            <div class="modern-form-group">
+                                <label>GITHUB URL</label>
+                                <input type="url" name="github_url">
+                            </div>
+                            <div class="modern-form-group">
+                                <label>LINKEDIN URL</label>
+                                <input type="url" name="linkedin_url">
+                            </div>
+                            <div class="modern-form-group">
+                                <label>OPEN TO OPPORTUNITIES</label>
+                                <select name="open_to_opportunities">
+                                    <option value="1">Yes — Show Active Badge</option>
+                                    <option value="0">No — Standard Contact</option>
+                                </select>
+                            </div>
+                            <div class="modern-form-group">
+                                <label>AVAILABILITY TITLE</label>
+                                <input type="text" name="availability_title">
+                            </div>
+                            <div class="modern-form-group">
+                                <label>AVAILABILITY SUBTITLE</label>
+                                <input type="text" name="availability_subtitle">
+                            </div>
+                        </div>
+
+                        <hr class="admin-divider">
+
+                        <div class="modern-form-group">
+                            <label>ABOUT SECTION HEADING</label>
+                            <input type="text" name="about_heading">
+                        </div>
+                        <div class="modern-form-group">
+                            <label>ABOUT BIO PARAGRAPHS (one paragraph per line)</label>
+                            <textarea name="about_paragraphs" rows="7"></textarea>
+                        </div>
+                        <div class="admin-form-grid">
+                            <div class="modern-form-group">
+                                <label>CAREER GOAL HEADING</label>
+                                <input type="text" name="career_goal_title">
+                            </div>
+                            <div class="modern-form-group">
+                                <label>CAREER GOAL SUMMARY</label>
+                                <input type="text" name="career_goal_text">
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- TAB 3: ABOUT DETAILS & INTERESTS -->
+                <section class="admin-panel" id="tab-about">
+                    <div class="admin-card">
+                        <div class="admin-card-head">
+                            <div>
+                                <h2>Education &amp; Focus Cards</h2>
+                                <p>Cards displayed next to your bio on Home &amp; About pages.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" id="addAboutDetailBtn">+ Add Card</button>
+                        </div>
+                        <div class="admin-items-list" id="aboutDetailsList"></div>
+                    </div>
+
+                    <div class="admin-card" style="margin-top: 22px;">
+                        <div class="admin-card-head">
+                            <div>
+                                <h2>Personal Interests</h2>
+                                <p>Displayed in the "Beyond Technology" section on your About page.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" id="addInterestBtn">+ Add Interest</button>
+                        </div>
+                        <div class="admin-items-list" id="interestsList"></div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: SKILLS -->
+                <section class="admin-panel" id="tab-skills">
+                    <div class="admin-card">
+                        <div class="admin-card-head">
+                            <div>
+                                <h2>Technical Skills &amp; Toolkits</h2>
+                                <p>Add new skill cards, update proficiency, or manage tags without writing HTML.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" id="addSkillBtn">+ Add Skill</button>
+                        </div>
+                        <div class="admin-items-grid" id="skillsAdminList"></div>
+                    </div>
+                </section>
+
+                <!-- TAB 5: PROJECTS -->
+                <section class="admin-panel" id="tab-projects">
+                    <div class="admin-card">
+                        <div class="admin-card-head">
+                            <div>
+                                <h2>Portfolio Projects</h2>
+                                <p>Add projects, metrics, tech stacks, links, and upload screenshots.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" id="addProjectBtn">+ Add Project</button>
+                        </div>
+                        <div class="admin-items-list" id="projectsAdminList"></div>
+                    </div>
+                </section>
+
+                <!-- TAB 6: EXPERIENCES & AWARDS -->
+                <section class="admin-panel" id="tab-experiences">
+                    <div class="admin-card">
+                        <div class="admin-card-head">
+                            <div>
+                                <h2>Experience, Workshops &amp; Awards</h2>
+                                <p>Manage leadership roles, events, workshops, and awards dynamically.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" id="addExpBtn">+ Add Experience / Award</button>
+                        </div>
+                        <div class="filter-pills" id="adminExpFilter" style="margin-bottom: 18px;">
+                            <button type="button" class="filter-pill active" data-filter="all">All</button>
+                            <button type="button" class="filter-pill" data-filter="leadership">Leadership</button>
+                            <button type="button" class="filter-pill" data-filter="workshop">Workshops</button>
+                            <button type="button" class="filter-pill" data-filter="award">Awards</button>
+                        </div>
+                        <div class="admin-items-list" id="experiencesAdminList"></div>
+                    </div>
+                </section>
+
+                <!-- TAB 7: MESSAGES INBOX -->
+                <section class="admin-panel" id="tab-messages">
+                    <div class="admin-card">
+                        <div class="admin-card-head">
+                            <div>
+                                <h2>Contact Inbox</h2>
+                                <p>Messages sent by visitors from your Contact page.</p>
+                            </div>
+                        </div>
+                        <div class="admin-items-list" id="messagesAdminList"></div>
+                    </div>
+                </section>
+
+                <!-- TAB 8: ACCOUNT SETTINGS -->
+                <section class="admin-panel" id="tab-settings">
+                    <form id="passwordForm" class="admin-card" style="max-width: 560px;">
+                        <div class="admin-card-head">
+                            <div>
+                                <h2>Admin Credentials</h2>
+                                <p>Update your Admin Studio username and password.</p>
+                            </div>
+                        </div>
+                        <div class="modern-form-group">
+                            <label>USERNAME</label>
+                            <input type="text" name="username" value="{{ admin_username }}" required>
+                        </div>
+                        <div class="modern-form-group">
+                            <label>CURRENT PASSWORD</label>
+                            <input type="password" name="current_password" required>
+                        </div>
+                        <div class="modern-form-group">
+                            <label>NEW PASSWORD (min 6 chars)</label>
+                            <input type="password" name="new_password" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Credentials</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reusable Modal Dialog for Add / Edit -->
+    <div class="admin-modal" id="adminModal" hidden role="dialog" aria-modal="true">
+        <div class="admin-modal-box">
+            <div class="admin-modal-head">
+                <h2 id="modalTitle">Edit Item</h2>
+                <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">✕</button>
+            </div>
+            <form id="modalForm" class="admin-modal-body"></form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script>
+        window.__INITIAL_ADMIN_DATA__ = {{ portfolio|tojson }};
+        window.__INITIAL_MESSAGES__ = {{ messages|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

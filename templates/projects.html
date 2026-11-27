@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Projects | {{ profile.full_name }}{% endblock %}
+
+{% block content %}
+<section class="section projects-section page-hero-offset">
+    <div class="section-container">
+        <div class="section-heading reveal">
+            <p class="section-label">MY WORK / PROJECTS</p>
+            <h1>Things I've <span>Built.</span></h1>
+            <p class="section-description">
+                Practical projects where I apply programming, data analysis, machine learning, and backend engineering to solve real-world problems.
+            </p>
+        </div>
+
+        <div class="filter-toolbar reveal">
+            <div class="filter-pills" id="projectFilters" role="tablist" aria-label="Filter projects by status">
+                <button type="button" class="filter-pill active" data-filter="all">All Projects ({{ projects|length }})</button>
+                <button type="button" class="filter-pill" data-filter="completed">Completed</button>
+                <button type="button" class="filter-pill" data-filter="progress">In Progress</button>
+            </div>
+        </div>
+
+        <div class="projects-grid projects-detailed-grid" id="projectsGrid">
+            {% for project in projects %}
+            <article class="project-card reveal" data-status="{{ project.status }}">
+                <div class="project-content">
+                    <div class="project-topline">
+                        <span class="project-category">{{ project.category }}</span>
+                        <span class="project-status {{ project.status }}">{{ project.status_label }}</span>
+                    </div>
+
+                    <h2>{{ project.title }}</h2>
+                    <p class="project-overview">{{ project.overview }}</p>
+
+                    {% if project.problem_statement %}
+                    <div class="project-detail">
+                        <h3>01 / Problem Statement</h3>
+                        <p>{{ project.problem_statement }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if project.approach %}
+                    <div class="project-detail">
+                        <h3>02 / My Approach</h3>
+                        <p>{{ project.approach }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if project.features %}
+                    <div class="project-detail">
+                        <h3>03 / Key Features</h3>
+                        <ul class="project-features">
+                            {% for feat in project.features %}
+                            <li>{{ feat }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    {% if project.contribution %}
+                    <div class="project-detail">
+                        <h3>04 / My Contribution</h3>
+                        <p>{{ project.contribution }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if project.result_metric or project.result_label %}
+                    <div class="project-detail">
+                        <h3>05 / Result</h3>
+                        <div class="project-metric">
+                            {% if project.result_metric %}<strong>{{ project.result_metric }}</strong>{% endif %}
+                            {% if project.result_label %}<span>{{ project.result_label }}</span>{% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if project.screenshots %}
+                    <div class="project-detail">
+                        <h3>Screenshots</h3>
+                        <div class="project-shots">
+                            {% for shot in project.screenshots %}
+                            <figure class="{% if shot.portrait %}shot-portrait{% endif %}">
+                                <button type="button" class="shot-zoom-btn" data-lightbox-src="/{{ shot.src }}" data-lightbox-caption="{{ shot.caption or project.title }}">
+                                    <img src="/{{ shot.src }}" alt="{{ shot.caption or project.title }}" loading="lazy">
+                                </button>
+                                {% if shot.caption %}
+                                <figcaption>{{ shot.caption }}</figcaption>
+                                {% endif %}
+                            </figure>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if project.tech_tags %}
+                    <div class="project-tech">
+                        <h3>Technologies Used</h3>
+                        <div class="project-tags">
+                            {% for tag in project.tech_tags %}
+                            <span>{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="project-footer">
+                        <span class="project-status {{ project.status }}">{{ project.footer_note or project.status_label }}</span>
+                        <div class="project-links">
+                            {% if project.github_url %}
+                            <a class="btn btn-secondary" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                            {% endif %}
+                            {% if project.demo_url %}
+                            <a class="btn btn-primary" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <p class="empty-filter-msg" id="projectsEmpty" hidden>No projects match this filter right now.</p>
+
+        <div class="projects-cta reveal">
+            <p class="section-label">COLLABORATION</p>
+            <h2>Interested in working <span>together?</span></h2>
+            <p>
+                Always excited to collaborate on data science experiments, machine learning models, and Python web applications.
+            </p>
+            <a href="{{ url_for('contact_page') }}" class="btn btn-primary">Start a Conversation ↗</a>
+        </div>
+
+        <div class="section-buttons reveal">
+            <a href="{{ url_for('skills_page') }}" class="btn btn-secondary">← My Skills</a>
+            <a href="{{ url_for('experience_page') }}" class="btn btn-primary">Experience &amp; Awards →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Screenshot Lightbox Modal -->
+<div class="lightbox" id="imageLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">✕</button>
+    <figure class="lightbox-figure">
+        <img src="" alt="" id="lightboxImg">
+        <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+</div>
+{% endblock %}

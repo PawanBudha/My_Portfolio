@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Skills | {{ profile.full_name }}{% endblock %}
+
+{% block content %}
+<section class="section skills-section page-hero-offset">
+    <div class="section-container">
+        <div class="section-heading reveal">
+            <p class="section-label">MY TECHNICAL TOOLKIT</p>
+            <h1>Skills &amp; <span>Technologies.</span></h1>
+            <p class="section-description">
+                Technologies and tools I have used or am currently learning through coursework, self-learning, and practical projects.
+            </p>
+        </div>
+
+        <!-- Interactive Filter + Search Toolbar -->
+        <div class="filter-toolbar reveal">
+            <div class="filter-pills" id="skillFilters" role="tablist" aria-label="Filter skills by category">
+                <button type="button" class="filter-pill active" data-filter="all">All ({{ skills|length }})</button>
+                {% for cat in categories %}
+                <button type="button" class="filter-pill" data-filter="{{ cat|lower }}">{{ cat }}</button>
+                {% endfor %}
+            </div>
+            <div class="filter-search">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" id="skillSearch" placeholder="Search Python, Flask, Pandas..." aria-label="Search skills">
+            </div>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+            {% for skill in skills %}
+            <article class="skill-card reveal"
+                     data-category="{{ skill.category|lower }}"
+                     data-search="{{ (skill.title ~ ' ' ~ skill.description ~ ' ' ~ skill.tags|join(' '))|lower }}">
+                <span class="skill-number">{{ "%02d"|format(loop.index) }}</span>
+                <div class="skill-icon">{{ skill.icon }}</div>
+                <div class="skill-meta-row">
+                    <span class="skill-category-badge">{{ skill.category }}</span>
+                    <span class="skill-pct">{{ skill.proficiency }}%</span>
+                </div>
+                <h3>{{ skill.title }}</h3>
+                <p>{{ skill.description }}</p>
+                <div class="skill-progress" aria-label="Proficiency {{ skill.proficiency }}%">
+                    <div class="skill-progress-bar" style="width: {{ skill.proficiency }}%"></div>
+                </div>
+                <div class="skill-tags">
+                    {% for tag in skill.tags %}
+                    <span>{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <p class="empty-filter-msg" id="skillsEmpty" hidden>No matching skills found. Try another keyword or filter.</p>
+
+        <div class="practical-skills reveal">
+            <p class="section-label">CONTINUOUS GROWTH</p>
+            <h2>Applying skills in <span>real projects.</span></h2>
+            <p>
+                Every tool in my stack is paired with hands-on experimentation—from training regression models and cleaning datasets in Jupyter Notebook to building dynamic full-stack Flask backends.
+            </p>
+            <a href="{{ url_for('projects_page') }}" class="btn btn-primary">See Projects Using These Skills →</a>
+        </div>
+
+        <div class="section-buttons reveal">
+            <a href="{{ url_for('home_page') }}" class="btn btn-secondary">← Back to Home</a>
+            <a href="{{ url_for('experience_page') }}" class="btn btn-primary">Explore Experience →</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

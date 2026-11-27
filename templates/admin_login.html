@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | {{ site_profile.full_name }}</title>
+    <script>
+        (function () {
+            var t;
+            try { t = localStorage.getItem("portfolio-theme"); } catch (e) {}
+            if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", t);
+        })();
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-login-body">
+    <div class="admin-login-card">
+        <div class="admin-login-head">
+            <a href="{{ url_for('home_page') }}" class="logo">
+                {% if site_profile.brand_name.endswith('.') %}
+                    {{ site_profile.brand_name[:-1] }}<span>.</span>
+                {% else %}
+                    {{ site_profile.brand_name }}<span>.</span>
+                {% endif %}
+            </a>
+            <span class="admin-badge">CMS STUDIO</span>
+        </div>
+
+        <h1>Portfolio Admin</h1>
+        <p class="admin-login-sub">
+            Sign in to add or update your skills, projects, experience, CV, and inbox messages without touching code.
+        </p>
+
+        {% if error %}
+        <div class="admin-alert error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" class="admin-form">
+            <div class="modern-form-group">
+                <label for="username">USERNAME</label>
+                <input type="text" id="username" name="username" value="admin" autocomplete="username" required autofocus>
+            </div>
+            <div class="modern-form-group">
+                <label for="password">PASSWORD</label>
+                <input type="password" id="password" name="password" placeholder="Enter your admin password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="modern-send-button">
+                <span>Sign In to Studio</span>
+                <span aria-hidden="true">→</span>
+            </button>
+        </form>
+
+        <div class="admin-login-footer">
+            <p class="admin-hint">Default first-run password: <code>pawan@admin123</code> (change in Settings)</p>
+            <a href="{{ url_for('home_page') }}" class="back-link">← Back to Live Portfolio</a>
+        </div>
+    </div>
+</body>
+</html>

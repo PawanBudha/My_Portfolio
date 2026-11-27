@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Contact | {{ profile.full_name }}{% endblock %}
+
+{% block content %}
+<section class="contact-page">
+    <div class="contact-glow contact-glow-one" aria-hidden="true"></div>
+    <div class="contact-glow contact-glow-two" aria-hidden="true"></div>
+
+    <div class="contact-page-container">
+        <div class="contact-page-heading reveal">
+            <span class="contact-eyebrow">
+                <span class="contact-eyebrow-dot"></span>
+                {% if profile.open_to_opportunities %}OPEN TO OPPORTUNITIES{% else %}CONNECT WITH ME{% endif %}
+            </span>
+
+            <h1>Let's start a<br> <span>conversation.</span></h1>
+
+            <p>
+                Have an idea, an opportunity, or simply want to talk about technology, data, or machine learning? I'd love to hear from you.
+            </p>
+        </div>
+
+        <div class="contact-main-grid">
+            <!-- Left Contact Panel -->
+            <div class="contact-left-panel reveal">
+                <div class="contact-info-header">
+                    <h2>Get in touch</h2>
+                    <p>Feel free to reach out. Messages sent from this form go directly to my portfolio backend inbox.</p>
+                </div>
+
+                {% if profile.email %}
+                <div class="contact-detail-card-wrap">
+                    <a href="mailto:{{ profile.email }}" class="contact-detail-card">
+                        <div class="contact-detail-icon email-icon">✉</div>
+                        <div class="contact-detail-text">
+                            <span class="contact-detail-label">EMAIL ME</span>
+                            <h3>Let's talk via email</h3>
+                            <p>{{ profile.email }}</p>
+                        </div>
+                        <span class="contact-card-arrow">↗</span>
+                    </a>
+                    <button type="button" class="copy-email-btn" data-copy-text="{{ profile.email }}" title="Copy email address">
+                        Copy
+                    </button>
+                </div>
+                {% endif %}
+
+                {% if profile.github_url %}
+                <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="contact-detail-card">
+                    <div class="contact-detail-icon github-icon">⌘</div>
+                    <div class="contact-detail-text">
+                        <span class="contact-detail-label">GITHUB</span>
+                        <h3>Explore my work</h3>
+                        <p>{{ profile.github_url|replace('https://', '') }}</p>
+                    </div>
+                    <span class="contact-card-arrow">↗</span>
+                </a>
+                {% endif %}
+
+                {% if profile.linkedin_url %}
+                <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="contact-detail-card">
+                    <div class="contact-detail-icon linkedin-icon">in</div>
+                    <div class="contact-detail-text">
+                        <span class="contact-detail-label">LINKEDIN</span>
+                        <h3>Connect professionally</h3>
+                        <p>Let's connect on LinkedIn</p>
+                    </div>
+                    <span class="contact-card-arrow">↗</span>
+                </a>
+                {% endif %}
+
+                <div class="contact-availability">
+                    <span class="availability-indicator"></span>
+                    <div>
+                        <strong>{{ profile.availability_title }}</strong>
+                        <p>{{ profile.availability_subtitle }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Contact Form -->
+            <div class="contact-right-panel reveal">
+                <div class="contact-form-heading">
+                    <div>
+                        <span class="contact-form-tag">DIRECT BACKEND INBOX</span>
+                        <h2>Send me a message</h2>
+                    </div>
+                    <div class="form-heading-icon">↗</div>
+                </div>
+
+                <form class="modern-contact-form" id="contactForm" action="{{ url_for('api_contact') }}" method="POST">
+                    <div class="contact-input-row">
+                        <div class="modern-form-group">
+                            <label for="name">YOUR NAME</label>
+                            <input type="text" id="name" name="name" placeholder="Hari Bahadur" required>
+                        </div>
+
+                        <div class="modern-form-group">
+                            <label for="email">EMAIL ADDRESS</label>
+                            <input type="email" id="email" name="email" placeholder="hari@gmail.com" required>
+                        </div>
+                    </div>
+
+                    <div class="modern-form-group">
+                        <label for="subject">SUBJECT</label>
+                        <input type="text" id="subject" name="subject" placeholder="What would you like to discuss?" required>
+                    </div>
+
+                    <div class="modern-form-group">
+                        <label for="message">YOUR MESSAGE</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="modern-send-button">
+                        <span>Send Message</span>
+                        <span class="send-button-arrow">↗</span>
+                    </button>
+
+                    <p class="form-note">Saved securely to my portfolio database — I'll get back to you soon.</p>
+                </form>
+
+                <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
