@@ -1,0 +1,171 @@
+
+<!-- This page provides a modern contact section with social links and a message form. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> <!-- Character encoding -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive layout -->
+    <title>Contact | Pawan Budha</title>
+    <link rel="stylesheet" href="style.css"> <!-- Shared portfolio stylesheet -->
+</head>
+<body>
+
+    <!-- Responsive Main Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">PAWAN<span>.</span></a>
+
+            <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span> <!-- Hamburger first line -->
+                <span></span> <!-- Hamburger second line -->
+                <span></span> <!-- Hamburger third line -->
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="experience.html">Experience</a></li> <!-- Experience page link -->
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+
+            <a href="contact.html" class="nav-button">Let's Connect <span>↗</span></a>
+        </nav>
+    </header>
+
+    <!-- Premium Contact Page -->
+    <main class="contact-page">
+
+        <!-- Background Decoration -->
+        <div class="contact-glow contact-glow-one"></div>
+        <div class="contact-glow contact-glow-two"></div>
+
+        <div class="contact-page-container">
+
+            <!-- Contact Page Heading -->
+            <div class="contact-page-heading">
+                <span class="contact-eyebrow">
+                    <span class="contact-eyebrow-dot"></span>
+                    OPEN TO OPPORTUNITIES
+                </span>
+
+                <h1>Let's start a<br> <span>conversation.</span></h1>
+
+                <p>
+                    Have an idea, an opportunity, or simply want to talk about
+                    technology, data, or machine learning? I'd love to hear from you.
+                </p>
+            </div>
+
+            <!-- Main Contact Layout -->
+            <div class="contact-main-grid">
+
+                <!-- Left Contact Information -->
+                <div class="contact-left-panel">
+
+                    <div class="contact-info-header">
+                        <h2>Get in touch</h2>
+                        <p>Feel free to reach out. I'll try my best to get back to you.</p>
+                    </div>
+
+                    <!-- Email Contact -->
+                    <a href="mailto:budhapawan775@gmail.com" class="contact-detail-card">
+                        <div class="contact-detail-icon email-icon">✉</div>
+                        <div class="contact-detail-text">
+                            <span class="contact-detail-label">EMAIL ME</span>
+                            <h3>Let's talk via email</h3>
+                            <p>budhapawan775@gmail.com</p>
+                        </div>
+                        <span class="contact-card-arrow">↗</span>
+                    </a>
+
+                    <!-- GitHub Contact -->
+                    <a href="https://github.com/PawanBudha" target="_blank" rel="noopener noreferrer" class="contact-detail-card">
+                        <div class="contact-detail-icon github-icon">⌘</div>
+                        <div class="contact-detail-text">
+                            <span class="contact-detail-label">GITHUB</span>
+                            <h3>Explore my work</h3>
+                            <p>github.com/PawanBudha</p>
+                        </div>
+                        <span class="contact-card-arrow">↗</span>
+                    </a>
+
+                    <!-- LinkedIn Contact -->
+                    <a href="https://www.linkedin.com/in/pawan-budha-971491420/" target="_blank" rel="noopener noreferrer" class="contact-detail-card">
+                        <div class="contact-detail-icon linkedin-icon">in</div>
+                        <div class="contact-detail-text">
+                            <span class="contact-detail-label">LINKEDIN</span>
+                            <h3>Connect professionally</h3>
+                            <p>Let's connect on LinkedIn</p>
+                        </div>
+                        <span class="contact-card-arrow">↗</span>
+                    </a>
+
+                    <!-- Availability Message -->
+                    <div class="contact-availability">
+                        <span class="availability-indicator"></span>
+                        <div>
+                            <strong>Currently open to learning & collaboration</strong>
+                            <p>Data Science · Machine Learning · Technology</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Message Form -->
+                <div class="contact-right-panel">
+
+                    <div class="contact-form-heading">
+                        <div>
+                            <span class="contact-form-tag">CONTACT FORM</span>
+                            <h2>Send me a message</h2>
+                        </div>
+                        <div class="form-heading-icon">↗</div>
+                    </div>
+
+          <form class="modern-contact-form" id="contactForm" action="https://formspree.io/f/mqpqnlry" method="POST">
+
+                        <div class="contact-input-row">
+                            <div class="modern-form-group">
+                                <label for="name">YOUR NAME</label>
+                                <input type="text" id="name" name="name" placeholder="Hari Bahadur" required>
+                            </div>
+
+                            <div class="modern-form-group">
+                                <label for="email">EMAIL ADDRESS</label>
+                                <input type="email" id="email" name="email" placeholder="hari@gmail.com" required>
+                            </div>
+                        </div>
+
+                        <div class="modern-form-group">
+                            <label for="subject">SUBJECT</label>
+                            <input type="text" id="subject" name="subject" placeholder="What would you like to discuss?" required>
+                        </div>
+
+                        <div class="modern-form-group">
+                            <label for="message">YOUR MESSAGE</label>
+                            <textarea id="message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="modern-send-button">
+                            <span>Send Message</span>
+                            <span class="send-button-arrow">↗</span>
+                        </button>
+
+                        <p class="form-note">Your message matters. I'll be happy to hear from you.</p>
+
+                    </form>
+                    <!-- Form submission ko success ra error message dekhaune -->
+<p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script> <!-- Shared JavaScript file -->
+</body>
+</html>
