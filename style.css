@@ -2790,3 +2790,11 @@ ul {
     padding: 10px 18px;
     transition: all 0.3s ease;
 }
+@media (max-width: 768px) {
+    .menu-toggle {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}

@@ -1,23 +1,31 @@
 
 // Yo JavaScript le mobile menu ra Formspree contact form handle garxa
 
+// Mobile navbar toggle handle garne
 const menuToggle = document.querySelector(".menu-toggle"); // Hamburger button select garne
 const navLinks = document.querySelector(".nav-links"); // Navigation links select garne
 
 if (menuToggle && navLinks) {
     menuToggle.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("active"); // Menu open/close garne
-        menuToggle.setAttribute("aria-expanded", isOpen); // Accessibility state update garne
+        const isOpen = navLinks.classList.toggle("active"); // Menu toggle garne
+        menuToggle.setAttribute("aria-expanded", String(isOpen)); // Button state update garne
+        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu"); // Accessibility update garne
     });
 
     navLinks.querySelectorAll("a").forEach(link => {
         link.addEventListener("click", () => {
-            navLinks.classList.remove("active"); // Link click garda menu close garne
-            menuToggle.setAttribute("aria-expanded", "false"); // Menu state update garne
+            navLinks.classList.remove("active"); // Page change huda menu close garne
+            menuToggle.setAttribute("aria-expanded", "false"); // Menu state reset garne
+            menuToggle.setAttribute("aria-label", "Open navigation menu"); // Button label reset garne
         });
     });
-}
 
+    window.addEventListener("pageshow", () => {
+        navLinks.classList.remove("active"); // Back/forward navigation ma menu reset garne
+        menuToggle.setAttribute("aria-expanded", "false"); // Button state reset garne
+        menuToggle.setAttribute("aria-label", "Open navigation menu"); // Button label reset garne
+    });
+}
 // Contact form submission handle garne
 const contactForm = document.querySelector("#contactForm"); // Contact form select garne
 const formStatus = document.querySelector("#formStatus"); // Status message select garne
