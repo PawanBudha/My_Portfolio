@@ -1444,9 +1444,14 @@ ul {
 }
 /* Yo CSS le mobile navbar ko hamburger menu design ra responsive layout manage garxa */
 
-/* Desktop ma hamburger button hide garne */
+
+/* Hamburger button ra 3 ota line vertically display garne */
 .menu-toggle {
     display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     background: transparent;
     border: none;
     cursor: pointer;
@@ -1459,7 +1464,6 @@ ul {
     width: 25px;
     height: 2px;
     background: var(--text-primary);
-    margin: 6px 0;
     border-radius: 2px;
     transition: 0.3s ease;
 }
@@ -1474,9 +1478,12 @@ ul {
     }
 
     .menu-toggle {
-        display: block;
-        order: 2;
-    }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    order: 2;
+}
 
     .nav-button {
         display: none;
