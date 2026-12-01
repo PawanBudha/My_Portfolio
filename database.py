@@ -5,22 +5,36 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+import tempfile
 from pathlib import Path
 from typing import Any
 from werkzeug.security import generate_password_hash
 
 BASE_DIR = Path(__file__).resolve().parent
-INSTANCE_DIR = BASE_DIR / "instance"
+IS_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+if os.environ.get("PORTFOLIO_DATA_DIR"):
+    INSTANCE_DIR = Path(os.environ["PORTFOLIO_DATA_DIR"])
+elif IS_VERCEL:
+    INSTANCE_DIR = Path(tempfile.gettempdir()) / "portfolio_instance"
+else:
+    INSTANCE_DIR = BASE_DIR / "instance"
 DB_PATH = INSTANCE_DIR / "portfolio.db"
 
 
-def get_connection() -> sqlite3.Connection:
-    """Return a SQLite connection with Row factory and foreign keys enabled."""
+def _open_connection() -> sqlite3.Connection:
+    """Open a raw SQLite connection without triggering auto-initialization."""
     INSTANCE_DIR.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
+
+
+def get_connection() -> sqlite3.Connection:
+    """Return a SQLite connection with Row factory and foreign keys enabled."""
+    if not DB_PATH.exists():
+        init_db()
+    return _open_connection()
 
 
 def _parse_json(raw: str | None, default: Any) -> Any:
@@ -34,7 +48,7 @@ def _parse_json(raw: str | None, default: Any) -> Any:
 
 def init_db() -> None:
     """Create tables if they do not exist and seed initial portfolio content once."""
-    conn = get_connection()
+    conn = _open_connection()
     try:
         conn.executescript(
             """

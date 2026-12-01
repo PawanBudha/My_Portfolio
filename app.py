@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import tempfile
 import time
 from functools import wraps
 from pathlib import Path
@@ -28,7 +29,12 @@ from database import BASE_DIR, get_connection, get_full_portfolio, init_db
 
 load_dotenv(BASE_DIR / ".env")
 
-UPLOAD_ROOT = BASE_DIR / "static" / "uploads"
+IS_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+UPLOAD_ROOT = (
+    Path(tempfile.gettempdir()) / "portfolio_uploads"
+    if IS_VERCEL
+    else BASE_DIR / "static" / "uploads"
+)
 ALLOWED_IMAGE_EXTS = {"png", "jpg", "jpeg", "webp", "gif"}
 ALLOWED_DOC_EXTS = {"pdf"}
 
@@ -115,6 +121,17 @@ def serve_profile_legacy(filename: str) -> Any:
 @app.route("/screenshots/<path:filename>")
 def serve_screenshots_legacy(filename: str) -> Any:
     return send_from_directory(BASE_DIR / "screenshots", filename)
+
+
+@app.route("/static/uploads/<path:filename>")
+def serve_uploaded_file(filename: str) -> Any:
+    """Serve runtime-uploaded assets from UPLOAD_ROOT (e.g. /tmp on Vercel) or bundled static/uploads."""
+    if (UPLOAD_ROOT / filename).is_file():
+        return send_from_directory(UPLOAD_ROOT, filename)
+    fallback_dir = BASE_DIR / "static" / "uploads"
+    if (fallback_dir / filename).is_file():
+        return send_from_directory(fallback_dir, filename)
+    abort(404)
 
 
 # ---------------------------------------------------------------------------
